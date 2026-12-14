@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 
 import "./globals.css";
 
@@ -12,33 +12,30 @@ import { profile } from "@/content/profile";
 import { getSiteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  axes: ["opsz"],
+const bricolage = localFont({
+  src: "../assets/fonts/bricolage-latin.woff2",
   variable: "--font-bricolage",
+  weight: "200 800",
   display: "swap",
 });
-
-const geist = Geist({
-  subsets: ["latin"],
+const geist = localFont({
+  src: "../assets/fonts/geist-latin.woff2",
   variable: "--font-geist",
+  weight: "100 900",
   display: "swap",
 });
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
+const geistMono = localFont({
+  src: "../assets/fonts/geist-mono-latin.woff2",
   variable: "--font-geist-mono",
+  weight: "100 900",
   display: "swap",
 });
-
-// Only used for short italic accents, so it never blocks the first paint.
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: "italic",
+const instrumentSerif = localFont({
+  src: "../assets/fonts/instrument-latin.woff2",
   variable: "--font-instrument",
+  weight: "400",
   display: "swap",
-  preload: false,
+  style: "italic",
 });
 
 const title = `${profile.name} — ${profile.role}`;
@@ -66,7 +63,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e1013",
+  themeColor: "#101016",
   colorScheme: "dark",
 };
 

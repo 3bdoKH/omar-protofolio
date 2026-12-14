@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Menu, X } from "lucide-react";
+import { ArrowUpRight, Download, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 
@@ -28,18 +28,23 @@ export function Navbar() {
   const closeMenu = () => menuRef.current?.hidePopover();
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:pt-4">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink/90 backdrop-blur-xl">
       <nav
         aria-label="Primary"
-        className="pointer-events-auto flex items-center gap-1 rounded-full border border-paper/10 bg-ink/85 p-1.5 text-paper shadow-[0_14px_40px_-18px_rgb(0_0_0/0.75)] backdrop-blur-xl backdrop-saturate-150"
+        className="pointer-events-auto wrap flex h-17 items-center gap-5 text-paper"
       >
-        {/* The accessible name starts with the visible "OG" (WCAG 2.5.3, label in name). */}
         <AnchorLink
           href="/"
-          className="grid size-10 place-items-center rounded-full bg-paper font-display text-[0.8125rem] font-extrabold tracking-tight text-ink transition-colors duration-200 hover:bg-signal"
+          className="mr-auto flex items-center gap-2.5 font-display text-lg font-bold tracking-tight"
         >
-          {profile.initials}
-          <span className="sr-only">, {profile.name}, home</span>
+          <span
+            aria-hidden="true"
+            className="grid size-8 place-items-center rounded-lg bg-signal text-xs font-extrabold tracking-tighter text-ink"
+          >
+            {profile.initials}
+          </span>
+          {profile.name}
+          <span className="sr-only">, home</span>
         </AnchorLink>
 
         <ul className="hidden items-center px-1 md:flex">
@@ -73,7 +78,7 @@ export function Navbar() {
           href="/#contact"
           className={cn(buttonVariants({ size: "sm" }), "hidden h-10 md:inline-flex")}
         >
-          Let&apos;s talk
+          Let&apos;s talk <ArrowUpRight aria-hidden="true" />
         </AnchorLink>
 
         <button

@@ -35,7 +35,7 @@ export function Projects() {
           from="desktop"
           top="6rem"
           step="1rem"
-          className="mt-14 md:mt-20"
+          className="mt-9 md:mt-12"
           label="Featured projects"
         >
           {featured.map((project, index) => (
@@ -43,7 +43,7 @@ export function Projects() {
               key={project.slug}
               index={index}
               from="desktop"
-              cardClassName="rounded-[2rem]"
+              cardClassName="rounded-2xl"
             >
               <ProjectCard project={project} index={index} total={featured.length} />
             </StickyStackItem>
@@ -64,7 +64,7 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
   return (
     <article
       aria-labelledby={titleId}
-      className="grid gap-10 rounded-[2rem] border border-line bg-ink-2 p-6 sm:p-9 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-12 lg:p-10 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] stack-desktop:h-[36rem]"
+      className="grid gap-10 rounded-2xl border border-line bg-ink-2 p-6 sm:p-9 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-12 lg:p-10 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] stack-desktop:h-[36rem]"
     >
       <div className="flex min-w-0 flex-col">
         <div className="flex flex-wrap items-center gap-4">
@@ -110,7 +110,7 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
       </div>
 
       {project.preview ? (
-        <div className="min-w-0 lg:self-center">
+        <div className="relative min-w-0 rounded-xl bg-[radial-gradient(ellipse_at_65%_30%,#4b3a69,#262335_80%)] p-4 sm:p-7 lg:self-center">
           <ProjectVisual
             preview={project.preview}
             // Measured against the card grid: 7/12 column (xl), 5/11 (lg), full width below.

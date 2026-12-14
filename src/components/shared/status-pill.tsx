@@ -21,7 +21,7 @@ export function StatusPill({ children, tone = "on", className }: StatusPillProps
         aria-hidden="true"
         className={cn(
           "size-2 shrink-0 rounded-full",
-          tone === "on" && "bg-signal shadow-[0_0_0_4px_rgb(204_245_74/0.16)]",
+          tone === "on" && "bg-signal shadow-[0_0_0_4px_rgb(196_171_255/0.16)]",
           tone === "pending" && "border border-signal",
           tone === "off" && "bg-current opacity-40",
         )}

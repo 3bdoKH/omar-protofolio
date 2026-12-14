@@ -11,11 +11,11 @@ import { profile } from "@/content/profile";
 export const ogSize = { width: 1200, height: 630 };
 
 export const ogColors = {
-  ink: "#0e1013",
-  ink3: "#1f232a",
-  paper: "#edeae2",
-  signal: "#ccf54a",
-  steel: "#8b9099",
+  ink: "#101016",
+  ink3: "#292634",
+  paper: "#f2eff8",
+  signal: "#c4abff",
+  steel: "#a8a3b7",
 } as const;
 
 const fontDir = join(process.cwd(), "src/assets/fonts");

@@ -87,9 +87,9 @@ export const profile = {
 export const contactIntent = "Open to full-stack roles, internships, and freelance projects.";
 
 export const navLinks = [
+  { id: "work", label: "Work" },
   { id: "about", label: "About" },
   { id: "stack", label: "Stack" },
-  { id: "work", label: "Work" },
   { id: "resume", label: "Résumé" },
   { id: "contact", label: "Contact" },
 ] as const satisfies readonly NavLink[];

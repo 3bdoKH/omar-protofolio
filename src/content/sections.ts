@@ -15,14 +15,14 @@ export type SectionCopy = {
 
 export const sections = {
   about: {
-    index: 1,
+    index: 2,
     method: "GET",
     path: "/about",
     title: "Back-end roots. Full-stack *reach*.",
-    intro: "Five things worth knowing before we talk, in the order they happened.",
+    intro: "From competitive programming in Egypt to building full-stack applications.",
   },
   stack: {
-    index: 2,
+    index: 3,
     method: "GET",
     path: "/stack",
     title: "The tools I *ship* with.",
@@ -30,7 +30,7 @@ export const sections = {
       "TypeScript end to end: React on the front, Node.js on the back, and the databases and tooling in between.",
   },
   work: {
-    index: 3,
+    index: 1,
     method: "GET",
     path: "/work",
     title: "Selected *work*.",

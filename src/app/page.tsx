@@ -17,9 +17,9 @@ export default function HomePage() {
   return (
     <main id="main" tabIndex={-1}>
       <Hero />
+      <Projects />
       <About />
       <TechStack />
-      <Projects />
       <Resume />
       <Contact />
       <PersonJsonLd />
