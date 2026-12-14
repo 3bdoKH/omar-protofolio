@@ -1,0 +1,495 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   Design tokens
+   ink    – primary dark surface     paper  – light surface
+   signal – the accent. On ink it is text, lines and fills; on paper it is
+            only ever a fill behind ink text (lime on cream fails contrast).
+   ===================================================================== */
+@theme {
+  --color-ink: #0e1013;
+  --color-ink-2: #15181d;
+  --color-ink-3: #1f232a;
+  --color-paper: #edeae2;
+  --color-paper-2: #e3dfd4;
+  --color-paper-3: #d7d2c4;
+  --color-signal: #ccf54a;
+  --color-signal-deep: #b5de2e;
+  --color-steel: #8b9099;
+  --color-graphite: #5b6068;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --breakpoint-xs: 30rem;
+}
+
+/* A desktop window tall enough for a whole sticky project card (the stack
+   would otherwise hide the bottom of each card). Same as STACK_DESKTOP_QUERY. */
+@custom-variant stack-desktop {
+  @media (min-width: 64rem) and (min-height: 47.5rem) {
+    @slot;
+  }
+}
+
+/* Fonts come from next/font (CSS variables set on <html>). */
+@theme inline {
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+
+  /* Surface-aware colors: resolve against the nearest .surface-* ancestor. */
+  --color-subtle: var(--surface-muted);
+  --color-line: var(--surface-line);
+  --color-raised: var(--surface-raised);
+  --color-raised-2: var(--surface-raised-2);
+
+  /* shadcn/ui semantic tokens, mapped to the brand (default surface = ink). */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --surface-muted: var(--color-steel);
+  --surface-line: rgb(237 234 226 / 0.12);
+  --surface-raised: var(--color-ink-2);
+  --surface-raised-2: var(--color-ink-3);
+  --focus-ring: var(--color-signal);
+
+  --background: var(--color-ink);
+  --foreground: var(--color-paper);
+  --card: var(--color-ink-2);
+  --card-foreground: var(--color-paper);
+  --popover: var(--color-ink-2);
+  --popover-foreground: var(--color-paper);
+  --primary: var(--color-signal);
+  --primary-foreground: var(--color-ink);
+  --secondary: var(--color-ink-3);
+  --secondary-foreground: var(--color-paper);
+  --muted: var(--color-ink-3);
+  --muted-foreground: var(--color-steel);
+  --accent: var(--color-ink-3);
+  --accent-foreground: var(--color-paper);
+  --destructive: #ff6b5f;
+  --border: rgb(237 234 226 / 0.12);
+  --input: rgb(237 234 226 / 0.16);
+  --ring: var(--color-signal);
+}
+
+/* =====================================================================
+   Base
+   ===================================================================== */
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    color-scheme: dark;
+    scrollbar-color: var(--color-signal) var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100svh;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-signal);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  /* Programmatic focus targets (sections after an anchor jump) need no ring. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  /* Native anchor jumps (skip link, no-JS) clear the floating navbar. */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+}
+
+/* Lenis (smooth scrolling). Native scrolling is untouched when it is off. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* =====================================================================
+   Surfaces
+   ===================================================================== */
+@utility surface-ink {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  color-scheme: dark;
+  --surface-muted: var(--color-steel);
+  --surface-line: rgb(237 234 226 / 0.12);
+  --surface-raised: var(--color-ink-2);
+  --surface-raised-2: var(--color-ink-3);
+  --focus-ring: var(--color-signal);
+  --split-accent: var(--color-signal);
+}
+
+@utility surface-paper {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  color-scheme: light;
+  --surface-muted: var(--color-graphite);
+  --surface-line: rgb(14 16 19 / 0.14);
+  --surface-raised: var(--color-paper-2);
+  --surface-raised-2: var(--color-paper-3);
+  --focus-ring: var(--color-ink);
+  --split-accent: var(--color-ink);
+}
+
+/* Film grain: one rasterised 180px noise tile, no blend modes, nothing fixed.
+   The noise is a mask over the surface's text color, not a background image:
+   the specks follow the surface, and the layer can never become the page's
+   Largest Contentful Paint (background url() images can, masks cannot). */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: currentColor;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mask-size: 180px;
+    opacity: 0.09;
+  }
+}
+
+/* Engineering-paper grid, faded out with a radial mask. */
+@utility bg-blueprint {
+  background-image:
+    linear-gradient(to right, var(--surface-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--surface-line) 1px, transparent 1px);
+  background-size: 4.5rem 4.5rem;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(ellipse 75% 65% at 72% 38%, #000 15%, transparent 72%);
+}
+
+/* =====================================================================
+   Layout + type scale
+   ===================================================================== */
+@utility wrap {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility section-y {
+  padding-block: clamp(5.5rem, 11vw, 10rem);
+}
+
+@utility display-hero {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(4.5rem, 16.5vw, 13rem);
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+}
+
+@utility display-1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.75rem, 7.2vw, 6.75rem);
+  line-height: 0.93;
+  letter-spacing: -0.042em;
+}
+
+@utility display-2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.4vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+@utility display-3 {
+  font-family: var(--font-display);
+  font-weight: 560;
+  font-size: clamp(1.375rem, 2.3vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+}
+
+@utility lead {
+  font-family: var(--font-display);
+  font-weight: 420;
+  font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+  line-height: 1.34;
+  letter-spacing: -0.012em;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Serif italic accent, e.g. "the *reliable* APIs". */
+@utility accent-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--split-accent, var(--color-signal));
+  padding-inline-end: 0.04em;
+}
+
+/* Highlighter accent for paper surfaces (ink text on a lime band). */
+@utility marker {
+  background-color: transparent;
+  background-image: linear-gradient(var(--color-signal), var(--color-signal));
+  background-repeat: no-repeat;
+  background-size: 100% 0.5em;
+  background-position: 0 88%;
+  padding-inline: 0.06em;
+  margin-inline: -0.06em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: inherit;
+}
+
+/* Underline that draws in on hover/focus (links in running text). */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 350ms var(--ease-out-expo);
+
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Edge fade for horizontally moving rows. */
+@utility fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+/* =====================================================================
+   Motion (CSS side). JS only flips data-state; transitions live here, so
+   the reduced-motion rule below covers every reveal in one place.
+   ===================================================================== */
+.split-mask {
+  display: inline-block;
+  overflow: clip;
+  /* Room for ascenders/descenders so the mask never crops glyphs. */
+  padding-block: 0.1em 0.16em;
+  margin-block: -0.1em -0.16em;
+  vertical-align: top;
+}
+
+.split-word,
+.split-char {
+  display: inline-block;
+}
+
+.split-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--split-accent, var(--color-signal));
+  padding-inline-end: 0.05em;
+}
+
+@keyframes split-rise {
+  from {
+    transform: translateY(112%);
+  }
+}
+
+@keyframes progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Words animate by default (and on small screens in "chars" mode). */
+  .split[data-state="hidden"] .split-word {
+    transform: translateY(112%);
+  }
+  .split[data-state="play"] .split-word {
+    animation: split-rise var(--split-word-ms, 620ms) var(--ease-out-expo) both;
+    animation-delay: calc(var(--i) * var(--split-word-stagger, 30ms));
+  }
+
+  /* Letters only on desktop headings. */
+  @media (min-width: 1024px) {
+    .split[data-split="chars"][data-state] .split-word {
+      transform: none;
+      animation: none;
+    }
+    .split[data-split="chars"][data-state="hidden"] .split-char {
+      transform: translateY(112%);
+    }
+    .split[data-split="chars"][data-state="play"] .split-char {
+      animation: split-rise var(--split-char-ms, 540ms) var(--ease-out-expo) both;
+      animation-delay: calc(var(--i) * var(--split-char-stagger, 20ms));
+    }
+  }
+
+  [data-reveal][data-state="hidden"] {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+  [data-reveal][data-state="play"] {
+    transition:
+      opacity 650ms var(--ease-out-quart),
+      transform 900ms var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+/* Reading progress: compositor-driven, zero JS. Hidden where unsupported. */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      display: block;
+      transform-origin: 0 50%;
+      animation: progress-grow linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* =====================================================================
+   Mobile menu (Popover API: light-dismiss, Esc and focus handled natively)
+   ===================================================================== */
+.site-menu {
+  position: fixed;
+  inset: 5rem 0.75rem auto;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  opacity: 0;
+  transform: translateY(-0.5rem) scale(0.98);
+  transition:
+    opacity 220ms var(--ease-out-quart),
+    transform 220ms var(--ease-out-quart),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+.site-menu:popover-open {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .site-menu:popover-open {
+    opacity: 0;
+    transform: translateY(-0.5rem) scale(0.98);
+  }
+}
+.site-menu::backdrop {
+  background-color: rgb(14 16 19 / 0.55);
+}
+
+/* =====================================================================
+   Code (sugar-high tokens). Code windows are always dark.
+   ===================================================================== */
+.code-theme {
+  --sh-class: #f4f1e9;
+  --sh-identifier: #d8d5cc;
+  --sh-sign: #7d838d;
+  --sh-property: #a9c2e0;
+  --sh-entity: #f4f1e9;
+  --sh-jsxliterals: #d8d5cc;
+  --sh-string: #e9cd8f;
+  --sh-keyword: #ccf54a;
+  --sh-comment: #6a707a;
+  --sh-break: #d8d5cc;
+  --sh-space: inherit;
+}
+
+.code-lines {
+  counter-reset: line;
+}
+.code-lines .sh__line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2ch;
+  margin-right: 1.25ch;
+  text-align: right;
+  color: rgb(237 234 226 / 0.22);
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+  .site-menu {
+    transition: none;
+  }
+}
